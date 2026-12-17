@@ -1,3 +1,11 @@
+Release 0.0.1 (FastCollateX, fork from CollateX 1.7.1)
+- Fork rebranded as FastCollateX.
+- perf: `TokenIndexToMatches` skips duplicate compbinations before island construction. To achieve this, a packed-long open-addressing hash set has been used. This file was ported from Kotlin to Java with the help of Claude Opus 5.5.
+- perf: `IslandCollection` builds a new list instead of calling `Iterator.remove()`, avoiding O(n^2) shifts.
+- perf: `IslandConflictResolver` now indexes islands by row+column. This way quadratic pair comparison is avoided and only candidates sharing one axis are checked.
+- feature: Transposition export added to json output (`TranspositionExport.java` was added and wired in in `JsonProcessor.java`).
+- Python port and docs are NOT MAINTAINED in this fork.
+
 Release 1.7.1
 - Bug fix for the "non progressive alignment" exception in the command-line tool
 

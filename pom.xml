@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>eu.interedition</groupId>
-    <artifactId>collatex</artifactId>
-    <version>1.7.1</version>
+    <groupId>com.github.ndrscalia</groupId>
+    <artifactId>fastcollatex</artifactId>
+    <version>0.0.1</version>
     <packaging>pom</packaging>
-    <name>CollateX</name>
+    <name>FastCollatex (forked from CollateX)</name>
     <description>Software for collating textual sources, for example, to produce an apparatus.</description>
-    <url>http://collatex.net/</url>
+    <url>https://github.com/ndrscalia/FastCollatex</url>
     <organization>
-        <name>The Interedition Development Group</name>
-        <url>http://www.interedition.eu/</url>
+        <name>Andrea Scalia</name>
+        <url>https://github.com/ndrscalia/FastCollatex</url>
     </organization>
-    <inceptionYear>2010</inceptionYear>
+    <inceptionYear>2026</inceptionYear>
 
     <modules>
         <module>collatex-core</module>
@@ -29,34 +29,21 @@
     </licenses>
 
     <scm>
-        <connection>scm:git:git@github.com:interedition/collatex.git</connection>
-        <developerConnection>scm:git:git@github.com:interedition/collatex.git</developerConnection>
-        <url>git@github.com:interedition/collatex.git</url>
+        <connection>scm:git:git@github.com:ndrscalia/FastCollatex.git</connection>
+        <developerConnection>scm:git:git@github.com:ndrscalia/FastCollatex.git</developerConnection>
+        <url>git@github.com:ndrscalia/FastCollatex.git</url>
     </scm>
-
-    <distributionManagement>
-        <snapshotRepository>
-            <id>ossrh-interedition</id>
-            <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-        </snapshotRepository>
-    </distributionManagement>
 
     <issueManagement>
         <system>GitHub</system>
-        <url>https://github.com/interedition/collatex/issues</url>
+        <url>https://github.com/ndrscalia/FastCollatex/issues</url>
     </issueManagement>
 
     <developers>
         <developer>
-            <id>rhd</id>
-            <name>Ronald Haentjens Dekker</name>
-            <organization>Huygens ING</organization>
-            <url>http://www.huygens.knaw.nl/dekker/</url>
-        </developer>
-        <developer>
-            <id>gremid</id>
-            <name>Gregor Middell</name>
-            <url>http://gregor.middell.net/</url>
+            <id>ndrscalia</id>
+            <name>Andrea Scalia</name>
+            <url>https://github.com/ndrscalia</url>
         </developer>
     </developers>
 
@@ -78,28 +65,12 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>eu.interedition</groupId>
-                <artifactId>collatex-core</artifactId>
+                <groupId>com.github.ndrscalia</groupId>
+                <artifactId>fastcollatex-core</artifactId>
                 <version>${project.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
-
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.sonatype.plugins</groupId>
-                <artifactId>nexus-staging-maven-plugin</artifactId>
-                <version>1.6.5</version>
-                <extensions>true</extensions>
-                <configuration>
-                    <serverId>ossrh-interedition</serverId>
-                    <nexusUrl>https://oss.sonatype.org/</nexusUrl>
-                    <autoReleaseAfterClose>false</autoReleaseAfterClose>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
 
     <profiles>
         <profile>

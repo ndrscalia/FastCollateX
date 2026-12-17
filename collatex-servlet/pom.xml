@@ -1,17 +1,17 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
   <parent>
-    <groupId>eu.interedition</groupId>
-    <artifactId>collatex</artifactId>
-    <version>1.7.1</version>
+    <groupId>com.github.ndrscalia</groupId>
+    <artifactId>fastcollatex</artifactId>
+    <version>0.0.1</version>
   </parent>
-  <artifactId>collatex-servlet</artifactId>
-  <name>CollateX Servlet</name> 
+  <artifactId>fastcollatex-servlet</artifactId>
+  <name>FastCollatex Servlet</name>
  <packaging>war</packaging>
 <dependencies>
 	<dependency>
- 		<groupId>eu.interedition</groupId>
-        	<artifactId>collatex-core</artifactId>
+ 		<groupId>com.github.ndrscalia</groupId>
+        	<artifactId>fastcollatex-core</artifactId>
 	</dependency>
 <dependency>
     <groupId>javax.ws.rs</groupId>

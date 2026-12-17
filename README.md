@@ -1,3 +1,12 @@
+> [!info] Fork
+> **FastCollateX** is a community fork of [CollateX](https://github.com/interedition/collatex) 1.7.1 with performance and json-output changes. It is **NOT** an official CollateX release. For the canonical project, refer to `interedition/collatex`. Original README below.
+
+> [!info] Comparison
+> A detailed comparison will soon be added to PERFORMANCE.md.
+
+> [!warning] Python port and docs
+> Python-port and docs are **NOT** maintained here. Please refer to the original.
+
 [CollateX](http://collatex.net/) is a software to
 
  1. read **multiple (≥ 2) versions of a text**, splitting each version into parts (tokens) to be compared,
