@@ -24,6 +24,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -131,23 +132,70 @@ public class IslandConflictResolver {
         return distanceMap;
     }
 
+    // PATCH: original compaired every islands-pair (again, quadratic),
+    // but two islands only compete if they share a row or a column – if
+    // I am understanding correctly..
+    // Output should stay identical because iteration order on a HashSet
+    // depends on insertion order and the islands are added to it
+    // in the same order as in the original
     private Set<Island> getNonCompetingIslands(List<Island> islands, Set<Island> competingIslands) {
         Set<Island> nonCompetingIslands = new HashSet<>(islands);
         nonCompetingIslands.removeAll(competingIslands);
         return nonCompetingIslands;
     }
 
+
     private Set<Island> getCompetingIslands(List<Island> islands) {
-        Set<Island> competingIslands = new HashSet<>();
+        final Map<Integer, List<Integer>> byRow = new HashMap<>();
+        final Map<Integer, List<Integer>> byCol = new HashMap<>();
+        final List<List<List<Integer>>> lines = new ArrayList<>(islands.size());
+
         for (int i = 0; i < islands.size(); i++) {
-            Island i1 = islands.get(i);
-            for (int j = 1; j < islands.size() - i; j++) {
-                Island i2 = islands.get(i + j);
-                if (i1.isCompetitor(i2)) {
-                    competingIslands.add(i1);
-                    competingIslands.add(i2);
-                }
+            final Set<Integer> rows = new LinkedHashSet<>();
+            final Set<Integer> cols = new LinkedHashSet<>();
+            for (Coordinate c: islands.get(i)) {
+                rows.add(c.row);
+                cols.add(c.column);
             }
+            final List<List<Integer>> islandLines = new ArrayList<>(rows.size() + cols.size());
+            for (Integer r: rows) {
+                final List<Integer> l = byRow.computeIfAbsent(r, x -> new ArrayList<>());
+                l.add(i); // i increases and stays sorted
+                islandLines.add(l);
+            }
+            for (Integer c: cols) {
+                final List<Integer> l = byCol.computeIfAbsent(c, x -> new ArrayList<>());
+                l.add(i);
+                islandLines.add(l);
+            }
+            lines.add(islandLines);
+        }
+        final List<long[]> events = new ArrayList<>();
+        for (int i = 0; i < islands.size(); i++) {
+            int below = Integer.MAX_VALUE;
+            int above = Integer.MAX_VALUE;
+            for (List<Integer> l: lines.get(i)) {
+                if (l.size() < 2) continue;
+                if (l.get(0) < i) below = Math.min(below, l.get(0));
+                final int pos = Collections.binarySearch(l, i);
+                if (pos + 1 < l.size()) above = Math.min(above, l.get(pos+1));
+            }
+            if (below != Integer.MAX_VALUE) {
+                events.add(new long[] { below, i, 1, i });
+            } else if (above != Integer.MAX_VALUE) {
+                events.add(new long[] { i, above, 0, i });
+            }
+        }
+        events.sort((a, b) -> {
+            for (int x = 0; x < 3; x++) {
+                if (a[x] != b[x]) return Long.compare(a[x], b[x]);
+            }
+            return 0;
+        });
+
+        final Set<Island> competingIslands = new HashSet<>();
+        for (long[] e: events) {
+            competingIslands.add(islands.get((int) e[3]));
         }
         return competingIslands;
     }
