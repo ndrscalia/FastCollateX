@@ -258,9 +258,44 @@ public class JsonProcessor {
             @Override
             public void end() {
                 jgen.writeEnd();
+                writeTranspositions(jgen, graph); // PATCH
                 jgen.writeEnd();
             }
         });
+    }
+
+    // PATCH: transpositions get carried over to the table and not
+    // left only in the variant graph. "witnesses" and "table" stay
+    // identical, but a new key ("transpositions") is added:
+    //      "transpositions": [
+    //      [{"witness": "A", "index": n, "token": {...}}],
+    //      [...]
+    //      ]
+    // Each sublist is a transposition. This list comes out empty,
+    // but still present, if `transpositions` is set to False or if
+    // an algo other than Dekker is used.
+    private static void writeTranspositions(JsonGenerator jgen, VariantGraph graph) {
+        final TranspositionExport export = new TranspositionExport();
+        jgen.writeStartArray("transpositions");
+        for (List<eu.interedition.collatex.Token> group: export.groups(graph)) {
+            jgen.writeStartArray();
+                for (eu.interedition.collatex.Token token: group) {
+                jgen.writeStartObject();
+                jgen.write("witness", token.getWitness().getSigil());
+                final int index = export.position(token);
+                if (index >= 0) {
+                    jgen.write("index", index);
+                }
+                if (token instanceof Token) {
+                    jgen.write("token", ((Token) token).getJsonNode());
+                } else if (token instanceof SimpleToken) {
+                    jgen.write("token", ((SimpleToken) token).getContent());
+                }
+                jgen.writeEnd();
+            }
+            jgen.writeEnd();
+        }
+        jgen.writeEnd();
     }
 
     public static class Token extends SimpleToken {
