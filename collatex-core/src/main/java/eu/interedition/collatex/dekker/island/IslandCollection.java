@@ -131,29 +131,30 @@ public class IslandCollection implements IslandSelection {
     // partial overlap requires more, but since that doesn't happen often, it is not that bad
     //TODO: hard to make a unit test for the partial overlap case when islands are prioritized by size instead of depth!
     //TODO: There is an integration test for this in Darwin paragraph 1 (Also)
+    // PATCH: the original removed the rejected candidate one at a time with `.remove()`
+    // shifting the array each time (quadratic). Logic is the same but flipped: we can
+    // simply append the accepted candidates to a new list, which is way cheaper.
     private void checkPossibleIslandsForRightOverlap(List<Island> possibleIslands) {
-        Iterator<Island> candidates = possibleIslands.iterator();
-        while (candidates.hasNext()) {
-            Island island = candidates.next();
+        List<Island> kept = new ArrayList<>(possibleIslands.size());
+        for (Island island: possibleIslands) {
             // check whether there is complete overlap
             // if left end coordinate is not available there is no use in checking this island any longer
             if (doesCoordinateOverlapWithCommittedCoordinate(island.getLeftEnd())) {
-                candidates.remove();
                 continue;
             }
             // if right end coordinate is also available it means the whole island is available
             if (!doesCoordinateOverlapWithCommittedCoordinate(island.getRightEnd())) {
-                // no further check necessary
+                kept.add(island);
                 continue;
             }
-            // remove this candidate from the possible islands
-            candidates.remove();
             // partial overlap; find the starting point of the conflict
             Island smaller = findConflictingCoordinateAndCreateSmallerIslandSplitAtConflictingCoordinate(island);
             // add the smaller island to the priority queue
             // LOG.fine("Conflict detected! We add a smaller island! "+smaller);
             islandPriorityQueue.add(smaller);
         }
+        possibleIslands.clear();
+        possibleIslands.addAll(kept);
     }
 
     private Island findConflictingCoordinateAndCreateSmallerIslandSplitAtConflictingCoordinate(Island island){
