@@ -13,3 +13,6 @@ target
 bin/
 site/vendor
 node_modules
+
+# python stuff
+__pycache__/
