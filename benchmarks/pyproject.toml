@@ -1,7 +1,7 @@
 [project]
 name = "benchmarks"
 version = "0.1.0"
-description = "Add your description here"
+description = "Perturbation-based performance benchmarks for FastCollateX."
 readme = "README.md"
 authors = [
     { name = "ndrscalia", email = "andrea95scalia@gmail.com" }
@@ -9,11 +9,18 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "nlpaug>=1.1.11",
+    "numpy>=2.5.5",
+    "tqdm>=4.70.2",
 ]
 
 [project.scripts]
-benchmarks = "benchmarks:main"
+bench = "benchmarks.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.9.26,<0.10.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipython>=9.19.1",
+]
