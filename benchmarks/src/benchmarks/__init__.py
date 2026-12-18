@@ -1,2 +1,3 @@
-def main() -> None:
-    print("Hello from benchmarks!")
+from benchmarks.cli import main
+
+__all__ = ["main"]
