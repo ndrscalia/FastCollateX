@@ -10,6 +10,7 @@ requires-python = ">=3.12"
 dependencies = [
     "nlpaug>=1.1.11",
     "numpy>=2.5.5",
+    "rich>=15.0.0",
     "tqdm>=4.70.2",
 ]
 
