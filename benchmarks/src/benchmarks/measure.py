@@ -36,10 +36,10 @@ def run(args: argparse.Namespace) -> None:
             )
 
     with tqdm(total=total, desc="Running collation benchmark") as prog_bar:
-        for tokens_dir in sorted(tokens_dirs):
+        for tokens_dir in sorted(tokens_dirs, key=lambda i: int(i.name.split("_")[1])): # avoid sorting alphabetically
             rates = [r for r in tokens_dir.glob("rate_*") if r.is_dir()]
-            for rate in sorted(rates):
-                n_dirs = [n for n in sorted(rate.glob("n_*")) if n.is_dir()]
+            for rate in sorted(rates, key=lambda i: float(i.name.split("_")[1])): # avoid sorting alphabetically
+                n_dirs = [n for n in sorted(rate.glob("n_*"), key=lambda i: int(i.name.split("_")[1])) if n.is_dir()] # avoid sorting alphabetically
                 for n_dir in n_dirs:
                     witnesses = [w for w in sorted(n_dir.glob("*.txt")) if w.is_file()]
                     start = time.perf_counter()
