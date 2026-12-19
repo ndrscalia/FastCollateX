@@ -69,7 +69,9 @@ public class CollateX {
 
     public static void error(String str, Throwable t) {
         ERROR_LOG.println(str);
-        ERROR_LOG.println(t.getMessage());
+        t.printStackTrace(ERROR_LOG);
+        ERROR_LOG.flush();
+        System.exit(1);
     }
 
     static final Options OPTIONS = new Options();
