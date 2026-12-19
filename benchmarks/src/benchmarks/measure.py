@@ -54,7 +54,8 @@ def run(args: argparse.Namespace) -> None:
                                 ],
                                 check=True,
                                 capture_output=True,
-                                text=True
+                                text=True,
+                                timeout=5400
                                 )
                     except Exception as e:
                         logging.exception("collation failed for %s (stderr: %s)", n_dir, getattr(e, "stderr", ""))
