@@ -6,34 +6,21 @@ stored in `data/synthetic` with a subfolder for every edit rate.
 Every subfolder also contains the subfolders for every number of witnesses.
 
 Example:
-
-data/synthetic
-├─ rate_0.02
-│  ├── n_2
-│  │   ├── w00.txt
-│  │   └── w01.txt
-│  └── n_4
-│      ├── w00.txt
-│      ├── w01.txt
-│      ├── w02.txt
-│      └── w03.txt
-├─ rate_0.05
-   ├── n_2
-   │   ├── w00.txt
-   │   └── w01.txt
-   └── n_4
-       ├── w00.txt
-       ├── w01.txt
-       └── w02.txt
-
-On an M3 MacBook a command like the following one takes ~20 mins:
-
-```
-uv run bench perturb \
-        --file-path ... \
-        --seed 42 \
-        --max-chars 0
-```
+    data/synthetic
+├── tokens_1000
+│   ├── rate_0.02
+│   │   ├── n_16
+│   │   │   ├── w00.txt
+│   │   │   ├── w01.txt
+│   │   │   ├── w02.txt
+│   │   │   ├── w03.txt
+│   │   │   ├── w04.txt
+│   │   ├── n_4
+│   │   │   ├── w00.txt
+│   │   │   ├── w01.txt
+│   │   │   ├── w02.txt
+│   │   │   └── w03.txt
+...
 """
 import argparse
 import re
