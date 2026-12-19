@@ -8,9 +8,9 @@ import logging
 from pathlib import Path
 from tqdm import tqdm
 
-JAR = Path.home() / "tools" / "collatex-tools.jar"
+#JAR = Path.home() / "tools" / "collatex-tools.jar"
 #JAR = Path.home() / "tools" / "collatex-tools-patched-v2.jar"
-#JAR = Path.home() / "tools" / "fastcollatex-tools-0.0.1.jar"
+JAR = Path.home() / "tools" / "fastcollatex-tools-0.0.1.jar"
 JAVA = "/opt/homebrew/opt/openjdk@11/bin/java"
 
 def register(parser: argparse.ArgumentParser) -> None:
@@ -56,8 +56,8 @@ def run(args: argparse.Namespace) -> None:
                                 capture_output=True,
                                 text=True
                                 )
-                    except Exception:
-                        logging.exception("collation failed for %s", n_dir)
+                    except Exception as e:
+                        logging.exception("collation failed for %s (stderr: %s)", n_dir, getattr(e, "stderr", ""))
                         prog_bar.update(1)
                         continue
                     end = time.perf_counter()
