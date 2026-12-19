@@ -184,7 +184,13 @@ public class DekkerAlgorithm extends CollationAlgorithm.Base implements Inspecta
                 Match match = transposedPhrase.get(0);
                 VariantGraph.Vertex v1 = witnessTokenVertices.get(match.token);
                 VariantGraph.Vertex v2 = match.vertex;
-                int distance = Math.abs(ranking.apply(v1) - ranking.apply(v2)) - 1;
+                Integer r1 = ranking.apply(v1);
+                Integer r2 = ranking.apply(v2);
+                if (r1 == null || r2 == null) {
+                    falseTranspositions.add(transposedPhrase);
+                    continue;
+                }
+                int distance = Math.abs(r1 - r2) - 1;
                 if (distance > transposedPhrase.size() * 3) {
                     falseTranspositions.add(transposedPhrase);
                 }

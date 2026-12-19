@@ -52,12 +52,18 @@ public class TokenIndexToMatches {
                 // 1) add it to the island and 2) set the corresponding cell in the table
                 // set the tokens and vertices on the table
                 int graph_start_token = graphInstance.start_token;
+                boolean skipIsland = false;
                 for (int i = 0; i < block.length; i++) {
                     VariantGraph.Vertex v = vertex_array[graph_start_token+i];
                     if (v==null) {
                         throw new RuntimeException("Vertex is null for token \"+graph_start_token+i+\" that is supposed to be mapped to a vertex in the graph!");
                     }
-                    int column = ranking.apply(v)-1;
+                    Integer rankValue = ranking.apply(v);
+                    if (rankValue == null) {
+                        skipIsland = true;
+                        break;
+                    }
+                    int column = rankValue - 1;
                     int witnessStartToken = witnessInstance.start_token + i;
                     int row = witnessStartToken - startTokenPositionForWitness;
                     // create coordinate and at it to the Island for the combination of graph block instance and witness block instance
@@ -67,7 +73,9 @@ public class TokenIndexToMatches {
                     Coordinate coordinate = new Coordinate(row, column, match);
                     island.add(coordinate);
                 }
-                result.add(island);
+                if (!skipIsland) {
+                    result.add(island);
+                }
             }
         }
         return result;
