@@ -105,7 +105,7 @@ def main(tag: str, dir_path: str = "data/synthetic", xmx: str = "48g") -> None:
                 results.append((int(row[0]), float(row[1]), int(row[2]), float(row[3]), row[4]))
 
     with tqdm(total=total, initial=already_done, desc="Running collation benchmark (modal)") as prog_bar:
-        for spec, out in zip(specs, run_cell.starmap(specs, wrap_returned_exceptions=True)):
+        for spec, out in zip(specs, run_cell.starmap(specs, return_exceptions=True)):
             if isinstance(out, Exception):
                 logging.error("modal-level failure for %s/%s/%s: %r", spec[0], spec[1], spec[2], out)
                 prog_bar.update(1)
