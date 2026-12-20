@@ -8,9 +8,11 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "modal>=1.7.1",
     "nlpaug>=1.1.11",
     "numpy>=2.5.5",
     "rich>=15.0.0",
+    "scta-scikit>=0.2.0",
     "tqdm>=4.70.2",
 ]
 
