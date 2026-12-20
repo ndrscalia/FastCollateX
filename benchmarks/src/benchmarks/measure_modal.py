@@ -20,6 +20,7 @@ DATA_CONTAINER = "/root/data"
 
 image = (
     modal.Image.from_registry("eclipse-temurin:11-jre-jammy", add_python="3.11")
+    .pip_install("tqdm")
     .add_local_file(str(JAR_LOCAL), JAR_CONTAINER, copy=True)
     .add_local_dir(str(DATA_LOCAL), DATA_CONTAINER, copy=True)
     .add_local_python_source("benchmarks")
@@ -83,14 +84,32 @@ def main(tag: str, dir_path: str = "data/synthetic", xmx: str = "48g") -> None:
     main_dir = Path(dir_path)
     total = count_cells(main_dir)
 
+    def _json_path(tokens_dir_name: str, rate_dir_name: str, n_dir_name: str) -> Path:
+        return results_dir / "outputs" / tag / tokens_dir_name / rate_dir_name / f"{n_dir_name}.json"
+
+    pending_cells = [c for c in iter_cells(main_dir)
+                     if not _json_path(c.tokens_dir.name, c.rate_dir.name, c.n_dir.name).exists()]
     specs = [
         (c.tokens_dir.name, c.rate_dir.name, c.n_dir.name, c.tokens, c.edit_rate, xmx)
-        for c in iter_cells(main_dir)
+        for c in pending_cells
     ]
+    already_done = total - len(specs)
 
+    csv_path = Path(f"results/perf_{tag}.csv")
     results = []
-    with tqdm(total=total, desc="Running collation benchmark (modal)") as prog_bar:
-        for out in run_cell.starmap(specs):
+    if csv_path.exists():
+        with open(csv_path, newline="") as f:
+            reader = csv.reader(f)
+            next(reader, None)  # skip header
+            for row in reader:
+                results.append((int(row[0]), float(row[1]), int(row[2]), float(row[3]), row[4]))
+
+    with tqdm(total=total, initial=already_done, desc="Running collation benchmark (modal)") as prog_bar:
+        for spec, out in zip(specs, run_cell.starmap(specs, wrap_returned_exceptions=True)):
+            if isinstance(out, Exception):
+                logging.error("modal-level failure for %s/%s/%s: %r", spec[0], spec[1], spec[2], out)
+                prog_bar.update(1)
+                continue
             if out["error"]:
                 logging.error("collation failed for %s/%s/%s (stderr: %s) -- %s",
                               out["tokens_dir_name"], out["rate_dir_name"], out["n_dir_name"],
@@ -108,7 +127,7 @@ def main(tag: str, dir_path: str = "data/synthetic", xmx: str = "48g") -> None:
             json_out_dir.mkdir(parents=True, exist_ok=True)
             (json_out_dir / f"{out['n_dir_name']}.json").write_text(out["stdout"])
 
-            with open(f"results/perf_{tag}.csv", "w", newline="") as f:
+            with open(csv_path, "w", newline="") as f:
                 csv.writer(f).writerows(
                         [
                             ("tokens", "edit_rate", "n_witnesses", "elapsed_s", "sha256"),
