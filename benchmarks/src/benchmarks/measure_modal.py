@@ -19,8 +19,7 @@ DATA_LOCAL = Path("data/synthetic")
 DATA_CONTAINER = "/root/data"
 
 image = (
-    modal.Image.debian_slim()
-    .apt_install("openjdk-11-jre-headless")
+    modal.Image.from_registry("eclipse-temurin:11-jre-jammy", add_python="3.11")
     .add_local_file(str(JAR_LOCAL), JAR_CONTAINER, copy=True)
     .add_local_dir(str(DATA_LOCAL), DATA_CONTAINER, copy=True)
     .add_local_python_source("benchmarks")
