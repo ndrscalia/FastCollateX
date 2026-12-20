@@ -34,7 +34,7 @@ import nlpaug.augmenter.word as naw
 import numpy as np
 
 TOKEN_COUNTS = [1000, 5000, 10000, 20000, 70000, 100000]
-EDIT_RATES = [0.02, 0.05, 0.1]
+EDIT_RATES = [0.05, 0.10, 0.17]
 N_WITNESSES = [2, 4, 8, 16]
 
 def register(parser: argparse.ArgumentParser) -> None:
@@ -53,6 +53,7 @@ def run(args: argparse.Namespace) -> None:
         text = re.sub(r"\s+", " ", text).strip()
 
     all_tokens = text.split()
+    vocabulary = list(set(all_tokens))
     total = sum(args.n_witnesses) * len(args.edit_rates) * len(args.tokens_count)
     with tqdm(total=total, desc="Building synthetic data...") as prog_bar:
         for tok_count in args.tokens_count:
@@ -62,11 +63,10 @@ def run(args: argparse.Namespace) -> None:
                     for idx, e in enumerate(args.edit_rates):
                         np.random.seed(args.seed + j * len(args.edit_rates) + idx) # this ensures per-pair reproducibility
                         pipeline = naf.Sequential([
-                            naw.RandomWordAug(action="swap", aug_p=e, aug_max=None),
-                            naw.RandomWordAug(action="delete", aug_p=e, aug_max=None),
-                            nac.RandomCharAug(action="swap", aug_word_p=e/2, aug_word_max=None, aug_char_max=None),
-                            nac.RandomCharAug(action="insert", aug_word_p=e/2, aug_word_max=None, aug_char_max=None),
-                            nac.RandomCharAug(action="delete", aug_word_p=e/2, aug_word_max=None, aug_char_max=None),
+                            naw.RandomWordAug(action="swap", aug_p=e*0.3, aug_max=None),
+                            naw.RandomWordAug(action="delete", aug_p=e*0.3, aug_max=None),
+                            naw.RandomWordAug(action="substitute", aug_p=e*0.3, aug_max=None, target_words=vocabulary),
+                            nac.RandomCharAug(action="substitute", aug_word_p=e*0.2, aug_word_max=None, aug_char_max=1, aug_char_p=0.5)
                             ])
 
                         augmented_text = pipeline.augment(base)[0]
