@@ -1,0 +1,32 @@
+ERROR:root:collation failed for data/synthetic/tokens_70000/rate_0.02/n_4 (stderr: b'Warning: Nashorn engine is planned to be removed from a future JDK release\n')
+Traceback (most recent call last):
+  File "/Users/andreascalia/code/FastCollatex/benchmarks/src/benchmarks/measure.py", line 47, in run
+    result = subprocess.run(
+             ^^^^^^^^^^^^^^^
+  File "/Users/andreascalia/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andreascalia/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andreascalia/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/Users/andreascalia/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/opt/homebrew/opt/openjdk@11/bin/java', '-Xmx12g', '-jar', '/Users/andreascalia/tools/fastcollatex-tools-0.0.1.jar', '-a', 'dekker', '-f', 'json', '-o', '-', 'data/synthetic/tokens_70000/rate_0.02/n_4/w00.txt', 'data/synthetic/tokens_70000/rate_0.02/n_4/w01.txt', 'data/synthetic/tokens_70000/rate_0.02/n_4/w02.txt', 'data/synthetic/tokens_70000/rate_0.02/n_4/w03.txt']' timed out after 5400 seconds
+ERROR:root:collation failed for data/synthetic/tokens_70000/rate_0.02/n_8 (stderr: b'Warning: Nashorn engine is planned to be removed from a future JDK release\n')
+Traceback (most recent call last):
+  File "/Users/andreascalia/code/FastCollatex/benchmarks/src/benchmarks/measure.py", line 47, in run
+    result = subprocess.run(
+             ^^^^^^^^^^^^^^^
+  File "/Users/andreascalia/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andreascalia/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/andreascalia/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/Users/andreascalia/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/opt/homebrew/opt/openjdk@11/bin/java', '-Xmx12g', '-jar', '/Users/andreascalia/tools/fastcollatex-tools-0.0.1.jar', '-a', 'dekker', '-f', 'json', '-o', '-', 'data/synthetic/tokens_70000/rate_0.02/n_8/w00.txt', 'data/synthetic/tokens_70000/rate_0.02/n_8/w01.txt', 'data/synthetic/tokens_70000/rate_0.02/n_8/w02.txt', 'data/synthetic/tokens_70000/rate_0.02/n_8/w03.txt', 'data/synthetic/tokens_70000/rate_0.02/n_8/w04.txt', 'data/synthetic/tokens_70000/rate_0.02/n_8/w05.txt', 'data/synthetic/tokens_70000/rate_0.02/n_8/w06.txt', 'data/synthetic/tokens_70000/rate_0.02/n_8/w07.txt']' timed out after 5400 seconds
