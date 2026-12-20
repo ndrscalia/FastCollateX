@@ -29,7 +29,7 @@ image = (
 app = modal.App("benchmark-sweep", image=image)
 
 
-@app.function(cpu=2, memory=65536, timeout=90 * 60)
+@app.function(cpu=2, memory=98304, timeout=90 * 60)
 def run_cell(
         tokens_dir_name: str,
         rate_dir_name: str,
