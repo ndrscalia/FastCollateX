@@ -11,9 +11,9 @@ from tqdm import tqdm
 from benchmarks.core import canonical_sha, collate_cell, count_cells, iter_cells
 
 
-JAR_LOCAL = Path.home() / "tools" / "fastcollatex-tools-0.0.1.jar"
+#JAR_LOCAL = Path.home() / "tools" / "fastcollatex-tools-0.0.1.jar"
 #JAR_LOCAL = Path.home() / "tools" / "collatex-tools-patched-v2.jar"
-#JAR_LOCAL = Path.home() / "tools" / "collatex-tools.jar"
+JAR_LOCAL = Path.home() / "tools" / "collatex-tools.jar"
 JAR_CONTAINER = "/root/jar.jar"
 DATA_LOCAL = Path("data/synthetic")
 DATA_CONTAINER = "/root/data"
@@ -29,7 +29,7 @@ image = (
 app = modal.App("benchmark-sweep", image=image)
 
 
-@app.function(cpu=2, memory=98304, timeout=90 * 60)
+@app.function(cpu=2, memory=98304, timeout=90*60, nonpreemptible=True)
 def run_cell(
         tokens_dir_name: str,
         rate_dir_name: str,
