@@ -1,0 +1,14 @@
+WARNING:modal-client:Timed out waiting for final app logs.
+ERROR:root:modal-level failure for tokens_70000/rate_0.1/n_4: FunctionTimeoutError("Task's current input in-01MA9YBQ1HQQ6960BCQCMQ0DZN:1797777644594-0 hit its timeout of 5400s")
+ERROR:root:modal-level failure for tokens_70000/rate_0.17/n_4: FunctionTimeoutError("Task's current input in-01MA9YBQ1Q7WDY72VKYY0TWABW:1797777644600-0 hit its timeout of 5400s")
+ERROR:asyncio:an error occurred during closing of asynchronous generator <async_generator object async_merge at 0x10a2d4a50>
+asyncgen: <async_generator object async_merge at 0x10a2d4a50>
+Traceback (most recent call last):
+  File "/Users/andreascalia/code/FastCollatex/benchmarks/.venv/lib/python3.12/site-packages/modal/_utils/async_utils.py", line 878, in __iter__
+    yield from run_async_gen(runner, self._async_iterable)
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+RuntimeError: aclose(): asynchronous generator is already running
+WARNING:modal-client:Timed out waiting for final app logs.

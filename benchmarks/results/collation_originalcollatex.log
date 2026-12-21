@@ -1,0 +1,23 @@
+ERROR:root:modal-level failure for tokens_20000/rate_0.05/n_8: FunctionTimeoutError("Task's current input in-01MAA4AADK6CJBWXPE14TQ5GS1:1797783890356-0 hit its timeout of 5400s")
+ERROR:root:modal-level failure for tokens_20000/rate_0.05/n_16: FunctionTimeoutError("Task's current input in-01MAA4AADPH0Y7JBFJAP7D5HC0:1797783890359-0 hit its timeout of 5400s")
+ERROR:root:modal-level failure for tokens_20000/rate_0.1/n_8: FunctionTimeoutError("Task's current input in-01MAA4AADX1N02PP0CD62T3C15:1797783890365-0 hit its timeout of 5400s")
+ERROR:root:modal-level failure for tokens_20000/rate_0.1/n_16: FunctionTimeoutError("Task's current input in-01MAA4AADZQ16PDZ0M6NR3RDJG:1797783890368-0 hit its timeout of 5400s")
+ERROR:root:modal-level failure for tokens_20000/rate_0.17/n_4: FunctionTimeoutError("Task's current input in-01MAA4AAE4FRP1M0ANPH5509B8:1797783890372-0 hit its timeout of 5400s")
+ERROR:root:modal-level failure for tokens_20000/rate_0.17/n_8: FunctionTimeoutError("Task's current input in-01MAA4AAE6C5AVNQX4XJJ4XCWS:1797783890375-0 hit its timeout of 5400s")
+ERROR:root:modal-level failure for tokens_20000/rate_0.17/n_16: FunctionTimeoutError("Task's current input in-01MAA4AAE9TW086SEEA0YWWKM7:1797783890377-0 hit its timeout of 5400s")
+ERROR:root:modal-level failure for tokens_70000/rate_0.05/n_2: FunctionTimeoutError("Task's current input in-01MAA4AAEBYAB8N4WMCFDPSHWA:1797783890380-0 hit its timeout of 5400s")
+ERROR:root:modal-level failure for tokens_70000/rate_0.05/n_4: FunctionTimeoutError("Task's current input in-01MAA4AAEE0YANQ4XMJT86PPW5:1797783890383-0 hit its timeout of 5400s")
+ERROR:root:modal-level failure for tokens_70000/rate_0.1/n_2: FunctionTimeoutError("Task's current input in-01MAA4AAPETDGM3ABB2X6M4BQD:1797783890638-0 hit its timeout of 5400s")
+ERROR:root:modal-level failure for tokens_70000/rate_0.1/n_4: FunctionTimeoutError("Task's current input in-01MAA4AAPG8TFNQC3GPE4NTK5G:1797783890641-0 hit its timeout of 5400s")
+ERROR:root:modal-level failure for tokens_70000/rate_0.17/n_2: FunctionTimeoutError("Task's current input in-01MAA4AAPKSJE4DGYBQWHMZCGB:1797783890644-0 hit its timeout of 5400s")
+ERROR:root:modal-level failure for tokens_70000/rate_0.17/n_4: FunctionTimeoutError("Task's current input in-01MAA4AAPPCZVM29YZYM3QMN6K:1797783890646-0 hit its timeout of 5400s")
+ERROR:asyncio:an error occurred during closing of asynchronous generator <async_generator object async_merge at 0x1081f0a50>
+asyncgen: <async_generator object async_merge at 0x1081f0a50>
+Traceback (most recent call last):
+  File "/Users/andreascalia/code/FastCollatex/benchmarks/.venv/lib/python3.12/site-packages/modal/_utils/async_utils.py", line 878, in __iter__
+    yield from run_async_gen(runner, self._async_iterable)
+GeneratorExit
+
+During handling of the above exception, another exception occurred:
+
+RuntimeError: aclose(): asynchronous generator is already running
