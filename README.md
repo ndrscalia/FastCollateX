@@ -4,6 +4,8 @@
     <img alt="FastCollateX banner" src="benchmarks/results/figures/banner-light.png">
 </picture>
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25524173.svg)](https://doi.org/10.5281/zenodo.25524173)
+
 > [!NOTE]
 > **FORK** – **FastCollateX** is a community fork of [CollateX](https://github.com/interedition/collatex) 1.7.1 with performance and json-output changes. It is **NOT** an official CollateX release. For the canonical project, refer to `interedition/collatex`. Original README below.
 
@@ -175,6 +177,7 @@ If you use this software in academic work, please cite the following references.
   version = {0.0.1},
   year    = {2026},
   month   = dec,
+  doi     = {10.5281/zenodo.25524173},
   url     = {https://github.com/ndrscalia/FastCollateX},
 }
 ```
