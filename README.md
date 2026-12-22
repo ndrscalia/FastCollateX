@@ -23,6 +23,7 @@
         - [Collation](#collation)
         - [Data synthesis](#data-synthesis)
         - [Check alignments](#check-alignments)
+- [Citation](#citation)
 - [Original README.md](#original-readme-md)
 
 # Benchmarking CollateX vs FastCollateX
@@ -123,7 +124,7 @@ uv run bench measure --tag my_bench \
     --dir-path data/synthetic
 ```
 > [!WARNING]
-> If you run locally, remember to run `monitor.py`. Refer back to [[README#A couple notes on memory pressure]].
+> If you run locally, remember to run `monitor.py`. Refer back to [A couple notes on memory pressure](a-couple-notes-on-memory-pressure)
 
 In both local and Modal command, the argument passed as `--tag` will determine the names of the subdirectories stored under `benchmark/results`.
 
@@ -142,6 +143,42 @@ If multiple values are passes to `--tokens-count` etc., the subcommand will buil
 
 ### Check alignments
 You can print the alignments in the terminal using `benchmark/scripts/print_alignment.py`. Open the script and change the target to print a specific collation.
+
+# Citation
+If you use this software in academic work, please cite the following references. This fork license (which is the same of the original software) does not require you to, but it would still be very much appreciated.
+
+```bibtex
+@software{dekker_collatex,
+  author  = {Dekker, Ronald Haentjens and Middell, Gregor and {The Interedition Developers}},
+  title   = {{CollateX}},
+  version = {1.7.1},
+  url     = {https://github.com/interedition/collatex},
+}
+```
+
+```bibtex
+@article{dekker_computer_supported_2015,
+  author  = {Dekker, Ronald Haentjens and van Hulle, Dirk and Middell, Gregor and Neyt, Vincent and van Zundert, Joris},
+  title   = {Computer-supported collation of modern manuscripts: {CollateX} and the {Beckett} {Digital} {Manuscript} {Project}},
+  journal = {Digital Scholarship in the Humanities},
+  volume  = {30},
+  number  = {3},
+  pages   = {452--470},
+  year    = {2015},
+  doi     = {10.1093/llc/fqu007},
+}
+```
+
+```bibtex
+@software{scalia_fastcollatex_2026,
+  author  = {Scalia, Andrea},
+  title   = {{FastCollateX}: a performance-focused fork of {CollateX}},
+  version = {0.0.1},
+  year    = {2026},
+  month   = dec,
+  url     = {https://github.com/ndrscalia/FastCollateX},
+}
+```
 
 # Original README.md
 [CollateX](http://collatex.net/) is a software to
