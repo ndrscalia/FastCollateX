@@ -9,4 +9,4 @@ Modifications in this fork:
 
 Both the modifications and the original work are distributed under GPL v3+ (see LICENSE.txt).
 
-For a better overiview of the modifications, refer to PERFORMANCE.md.
+For a better overiview of the modifications, refer to changelog.txt.
