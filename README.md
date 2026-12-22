@@ -1,3 +1,9 @@
+# FastCollateX
+<picture>
+    <source media="(prefers-color-scheme: dark)" srcset="benchmarks/results/figures/banner-dark.png">
+    <img alt="FastCollateX banner" src="benchmarks/results/figures/banner-light.png">
+</picture>
+
 > [!NOTE]
 > **FORK** – **FastCollateX** is a community fork of [CollateX](https://github.com/interedition/collatex) 1.7.1 with performance and json-output changes. It is **NOT** an official CollateX release. For the canonical project, refer to `interedition/collatex`. Original README below.
 
