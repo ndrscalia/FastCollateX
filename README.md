@@ -13,6 +13,7 @@
 > Python-port and docs are **NOT** maintained here. Please refer to the original.
 
 - [FastCollateX](#fastcollatex)
+- [Changes](#changes)
 - [Benchmarking CollateX vs FastCollateX](#benchmarking-collatex-vs-fastcollatex)
     - [Results](#results)
     - [Methodology](#methodology)
@@ -24,6 +25,12 @@
         - [Check alignments](#check-alignments)
 - [Citation](#citation)
 - [Original README.md](#original-readme-md)
+
+# Changes
+- performance: `TokenIndexToMatches` now skips duplicate combinations before island construction. To achieve this, a packed-long hash set has been used. This file was translated from Kotlin to Java with the help of Claude Opus 5.5.
+- performance: `IslandCollection` now builds a new list instead of calling `Iterator.remove()`, avoiding O(n^2) shifts.
+- performance: `IslandConflictResolver` now indexes islands by row and column. This way quadratic pair comparison is avoided and only candidates sharing one axis are checked.
+- feature: Transposition export is added to json output (`TranspositionExport.java` was added and wired in in `JsonProcessor.java`).
 
 # Benchmarking CollateX vs FastCollateX
 This document briefly presents the results and explains how the benchmarking harness was designed and how to run the tests yourself if you want to.
